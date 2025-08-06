@@ -1,0 +1,1794 @@
+<?xml version="1.0" encoding="utf-8"?>
+<oor:component-data xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:oor="http://openoffice.org/2001/registry" oor:name="Addons" oor:package="org.openoffice.Office">
+  <node oor:name="AddonUI">
+    <node oor:name="OfficeMenuBar">
+      <node oor:name="org.cpmpy.zaz" oor:op="replace">
+        <prop oor:name="Title" oor:type="xs:string">
+          <value xml:lang="en">CPM</value>
+          <value xml:lang="es">SPC</value>
+          <value xml:lang="zh">CPM</value>
+        </prop>
+        <prop oor:name="Target" oor:type="xs:string">
+          <value>_self</value>
+        </prop>
+        <node oor:name="Submenu">
+          <node oor:name="m0" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Comma</value>
+              <value xml:lang="es">Coma</value>
+              <value xml:lang="zh">逗號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?comma</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m1" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Period</value>
+              <value xml:lang="es">Período</value>
+              <value xml:lang="zh">句號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?period</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m2" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Dot</value>
+              <value xml:lang="es">Punto</value>
+              <value xml:lang="zh">頓號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?dot</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m3" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Semicolon</value>
+              <value xml:lang="es">Punto y coma</value>
+              <value xml:lang="zh">分號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?semicolon</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m4" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Colon</value>
+              <value xml:lang="es">Dos puntos</value>
+              <value xml:lang="zh">冒號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?colon</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m5" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Exclamation</value>
+              <value xml:lang="es">Signo de admiración</value>
+              <value xml:lang="zh">驚嘆號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?exclamation</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m6" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Question</value>
+              <value xml:lang="es">Signo de interrogación</value>
+              <value xml:lang="zh">問號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?question</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m7" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Brackets</value>
+              <value xml:lang="es">Paréntesis</value>
+              <value xml:lang="zh">夾注號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?brackets1</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m8" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Brackets</value>
+              <value xml:lang="es">Corchetes</value>
+              <value xml:lang="zh">方括號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?brackets2</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m9" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Brackets</value>
+              <value xml:lang="es">Corchetes</value>
+              <value xml:lang="zh">方頭括號(黑括號)</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?brackets3</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m10" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Chinese Quotation Mark</value>
+              <value xml:lang="es">Chinese Quotation Mark</value>
+              <value xml:lang="zh">引號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?chineseqm1</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m11" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Chinese Quotation Mark</value>
+              <value xml:lang="es">Chinese Quotation Mark</value>
+              <value xml:lang="zh">引號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?chineseqm2</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m12" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Book Name Quotation Mark</value>
+              <value xml:lang="es">Book Name Quotation Mark</value>
+              <value xml:lang="zh">單書名號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?booknqm1</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m13" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Book Name Quotation Mark</value>
+              <value xml:lang="es">Book Name Quotation Mark</value>
+              <value xml:lang="zh">雙書名號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?booknqm2</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m14" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Quotation Mark</value>
+              <value xml:lang="es">Quotation Mark</value>
+              <value xml:lang="zh">單引號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?quotationm1</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m15" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Quotation Mark</value>
+              <value xml:lang="es">Quotation Mark</value>
+              <value xml:lang="zh">雙引號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?quotationm2</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m16" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Ellipsis</value>
+              <value xml:lang="es">Ellipsis</value>
+              <value xml:lang="zh">刪節號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?ellipsis1</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m17" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Ellipsis</value>
+              <value xml:lang="es">Ellipsis</value>
+              <value xml:lang="zh">刪節號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?ellipsis2</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m18" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Ellipsis</value>
+              <value xml:lang="es">Ellipsis</value>
+              <value xml:lang="zh">刪節號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?ellipsis3</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m19" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Dash</value>
+              <value xml:lang="es">Guión</value>
+              <value xml:lang="zh">破折號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?dash</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m20" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Underscore</value>
+              <value xml:lang="es">Guión bajo</value>
+              <value xml:lang="zh">底線</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?underscore</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m21" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Slash</value>
+              <value xml:lang="es">Diagonal</value>
+              <value xml:lang="zh">斜線</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?slash</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m22" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Reference Mark</value>
+              <value xml:lang="es">Reference Mark</value>
+              <value xml:lang="zh">註解</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?reference</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m23" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Japanese Yen</value>
+              <value xml:lang="es">Yen Japones</value>
+              <value xml:lang="zh">日圓</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?yen</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m24" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Empty Square</value>
+              <value xml:lang="es">Cuadrado</value>
+              <value xml:lang="zh">空心方形</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?square</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m25" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Filled Square</value>
+              <value xml:lang="es">Cuadrado lleno</value>
+              <value xml:lang="zh">實心方形</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?squaref</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m26" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Empty Circle</value>
+              <value xml:lang="es">Círculo</value>
+              <value xml:lang="zh">空心圓形</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?circle</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m27" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Solid Circle</value>
+              <value xml:lang="es">Círculo lleno</value>
+              <value xml:lang="zh">實心圓形</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?circlef</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m28" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Checked on Box</value>
+              <value xml:lang="es">Casilla marcada</value>
+              <value xml:lang="zh">有框打勾</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?checkedbox</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m29" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">X mark on Box</value>
+              <value xml:lang="es">Casilla con X</value>
+              <value xml:lang="zh">有框打叉</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?xbox</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m30" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Checked</value>
+              <value xml:lang="es">Correcto</value>
+              <value xml:lang="zh">無框打勾</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?checked</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m31" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">X mark</value>
+              <value xml:lang="es">Marca X</value>
+              <value xml:lang="zh">無框打叉</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?xmark</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m32" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Plus</value>
+              <value xml:lang="es">Más</value>
+              <value xml:lang="zh">加號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?plus</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m33" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Minus</value>
+              <value xml:lang="es">Menos</value>
+              <value xml:lang="zh">減號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?minus</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m34" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Multiply</value>
+              <value xml:lang="es">Multiplicar</value>
+              <value xml:lang="zh">乘號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?multiply</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m35" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Obelus</value>
+              <value xml:lang="es">División</value>
+              <value xml:lang="zh">除號</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?obelus</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m36" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Right Arrow</value>
+              <value xml:lang="es">Flecha derecha</value>
+              <value xml:lang="zh">箭號(向右)</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?arrowr</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m37" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Left Arrow</value>
+              <value xml:lang="es">Flecha izquierda</value>
+              <value xml:lang="zh">箭號(向左)</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?arrowl</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m38" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Up Arrow</value>
+              <value xml:lang="es">Flecha arriba</value>
+              <value xml:lang="zh">箭號(向上)</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?arrowup</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m39" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Down Arrow</value>
+              <value xml:lang="es">Flecha abajo</value>
+              <value xml:lang="zh">箭號(向下)</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?arrowd</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m40" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Degree C</value>
+              <value xml:lang="es">Grados C</value>
+              <value xml:lang="zh">攝氏溫度</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?degreec</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+          <node oor:name="m41" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="en">Degree F</value>
+              <value xml:lang="es">Grados F</value>
+              <value xml:lang="zh">華氏溫度</value>
+            </prop>
+            <prop oor:name="Context" oor:type="xs:string">
+              <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>service:org.cpmpy.zaz?degreef</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string">
+              <value>_self</value>
+            </prop>
+          </node>
+        </node>
+      </node>
+    </node>
+    <node oor:name="OfficeToolBar">
+      <node oor:name="org.cpmpy.zaz" oor:op="replace">
+        <prop oor:name="Title" oor:type="xs:string" oor:localized="true">
+          <value xml:lang="en">Chinese Punctuation Marks</value>
+          <value xml:lang="es">Signos de Puntuación Chinos</value>
+          <value xml:lang="zh">中文標點符號工具列</value>
+        </prop>
+        <node oor:name="t0" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Comma</value>
+            <value xml:lang="es">Coma</value>
+            <value xml:lang="zh">逗號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?comma</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t1" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Period</value>
+            <value xml:lang="es">Período</value>
+            <value xml:lang="zh">句號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?period</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t2" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Dot</value>
+            <value xml:lang="es">Punto</value>
+            <value xml:lang="zh">頓號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?dot</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t3" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Semicolon</value>
+            <value xml:lang="es">Punto y coma</value>
+            <value xml:lang="zh">分號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?semicolon</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t4" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Colon</value>
+            <value xml:lang="es">Dos puntos</value>
+            <value xml:lang="zh">冒號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?colon</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t5" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Exclamation</value>
+            <value xml:lang="es">Signo de admiración</value>
+            <value xml:lang="zh">驚嘆號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?exclamation</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t6" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Question</value>
+            <value xml:lang="es">Signo de interrogación</value>
+            <value xml:lang="zh">問號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?question</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t7" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Brackets</value>
+            <value xml:lang="es">Paréntesis</value>
+            <value xml:lang="zh">夾注號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?brackets1</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t8" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Brackets</value>
+            <value xml:lang="es">Corchetes</value>
+            <value xml:lang="zh">方括號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?brackets2</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t9" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Brackets</value>
+            <value xml:lang="es">Corchetes</value>
+            <value xml:lang="zh">方頭括號(黑括號)</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?brackets3</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t10" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Chinese Quotation Mark</value>
+            <value xml:lang="es">Chinese Quotation Mark</value>
+            <value xml:lang="zh">引號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?chineseqm1</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t11" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Chinese Quotation Mark</value>
+            <value xml:lang="es">Chinese Quotation Mark</value>
+            <value xml:lang="zh">引號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?chineseqm2</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t12" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Book Name Quotation Mark</value>
+            <value xml:lang="es">Book Name Quotation Mark</value>
+            <value xml:lang="zh">單書名號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?booknqm1</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t13" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Book Name Quotation Mark</value>
+            <value xml:lang="es">Book Name Quotation Mark</value>
+            <value xml:lang="zh">雙書名號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?booknqm2</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t14" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Quotation Mark</value>
+            <value xml:lang="es">Quotation Mark</value>
+            <value xml:lang="zh">單引號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?quotationm1</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t15" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Quotation Mark</value>
+            <value xml:lang="es">Quotation Mark</value>
+            <value xml:lang="zh">雙引號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?quotationm2</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t16" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Ellipsis</value>
+            <value xml:lang="es">Ellipsis</value>
+            <value xml:lang="zh">刪節號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?ellipsis1</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t17" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Ellipsis</value>
+            <value xml:lang="es">Ellipsis</value>
+            <value xml:lang="zh">刪節號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?ellipsis2</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t18" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Ellipsis</value>
+            <value xml:lang="es">Ellipsis</value>
+            <value xml:lang="zh">刪節號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?ellipsis3</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t19" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Dash</value>
+            <value xml:lang="es">Guión</value>
+            <value xml:lang="zh">破折號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?dash</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t20" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Underscore</value>
+            <value xml:lang="es">Guión bajo</value>
+            <value xml:lang="zh">底線</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?underscore</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t21" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Slash</value>
+            <value xml:lang="es">Diagonal</value>
+            <value xml:lang="zh">斜線</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?slash</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t22" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Reference Mark</value>
+            <value xml:lang="es">Reference Mark</value>
+            <value xml:lang="zh">註解</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?reference</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t23" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Japanese Yen</value>
+            <value xml:lang="es">Yen Japones</value>
+            <value xml:lang="zh">日圓</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?yen</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t24" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Empty Square</value>
+            <value xml:lang="es">Cuadrado</value>
+            <value xml:lang="zh">空心方形</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?square</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t25" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Filled Square</value>
+            <value xml:lang="es">Cuadrado lleno</value>
+            <value xml:lang="zh">實心方形</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?squaref</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t26" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Empty Circle</value>
+            <value xml:lang="es">Círculo</value>
+            <value xml:lang="zh">空心圓形</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?circle</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t27" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Solid Circle</value>
+            <value xml:lang="es">Círculo lleno</value>
+            <value xml:lang="zh">實心圓形</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?circlef</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t28" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Checked on Box</value>
+            <value xml:lang="es">Casilla marcada</value>
+            <value xml:lang="zh">有框打勾</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?checkedbox</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t29" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">X mark on Box</value>
+            <value xml:lang="es">Casilla con X</value>
+            <value xml:lang="zh">有框打叉</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?xbox</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t30" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Checked</value>
+            <value xml:lang="es">Correcto</value>
+            <value xml:lang="zh">無框打勾</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?checked</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t31" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">X mark</value>
+            <value xml:lang="es">Marca X</value>
+            <value xml:lang="zh">無框打叉</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?xmark</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t32" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Plus</value>
+            <value xml:lang="es">Más</value>
+            <value xml:lang="zh">加號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?plus</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t33" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Minus</value>
+            <value xml:lang="es">Menos</value>
+            <value xml:lang="zh">減號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?minus</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t34" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Multiply</value>
+            <value xml:lang="es">Multiplicar</value>
+            <value xml:lang="zh">乘號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?multiply</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t35" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Obelus</value>
+            <value xml:lang="es">División</value>
+            <value xml:lang="zh">除號</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?obelus</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t36" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Right Arrow</value>
+            <value xml:lang="es">Flecha derecha</value>
+            <value xml:lang="zh">箭號(向右)</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?arrowr</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t37" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Left Arrow</value>
+            <value xml:lang="es">Flecha izquierda</value>
+            <value xml:lang="zh">箭號(向左)</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?arrowl</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t38" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Up Arrow</value>
+            <value xml:lang="es">Flecha arriba</value>
+            <value xml:lang="zh">箭號(向上)</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?arrowup</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t39" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Down Arrow</value>
+            <value xml:lang="es">Flecha abajo</value>
+            <value xml:lang="zh">箭號(向下)</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?arrowd</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t40" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Degree C</value>
+            <value xml:lang="es">Grados C</value>
+            <value xml:lang="zh">攝氏溫度</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?degreec</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+        <node oor:name="t41" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="en">Degree F</value>
+            <value xml:lang="es">Grados F</value>
+            <value xml:lang="zh">華氏溫度</value>
+          </prop>
+          <prop oor:name="Context" oor:type="xs:string">
+            <value>com.sun.star.sheet.SpreadsheetDocument,com.sun.star.text.TextDocument,com.sun.star.presentation.PresentationDocument,com.sun.star.drawing.DrawingDocument</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>service:org.cpmpy.zaz?degreef</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string">
+            <value>_self</value>
+          </prop>
+        </node>
+      </node>
+    </node>
+    <node oor:name="Images">
+      <node oor:name="org.cpmpy.zaz.image0" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?comma</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/comma24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image1" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?period</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/period24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image2" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?dot</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/dot24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image3" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?semicolon</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/semicolon24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image4" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?colon</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/colon24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image5" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?exclamation</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/exclamation24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image6" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?question</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/question24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image7" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?brackets1</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/brackets124.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image8" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?brackets2</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/brackets224.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image9" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?brackets3</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/brackets324.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image10" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?chineseqm1</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/chineseqm124.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image11" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?chineseqm2</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/chineseqm224.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image12" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?booknqm1</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/booknqm124.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image13" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?booknqm2</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/booknqm224.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image14" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?quotationm1</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/quotationm124.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image15" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?quotationm2</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/quotationm224.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image16" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?ellipsis1</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/ellipsis124.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image17" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?ellipsis2</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/ellipsis224.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image18" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?ellipsis3</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/ellipsis324.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image19" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?dash</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/dash24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image20" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?underscore</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/underscore24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image21" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?slash</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/slash24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image22" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?reference</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/reference24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image23" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?yen</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/yen24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image24" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?square</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/square24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image25" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?squaref</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/squaref24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image26" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?circle</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/circle24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image27" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?circlef</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/circlef24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image28" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?checkedbox</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/checkedbox24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image29" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?xbox</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/xbox24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image30" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?checked</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/checked24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image31" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?xmark</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/xmark24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image32" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?plus</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/plus24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image33" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?minus</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/minus24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image34" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?multiply</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/multiply24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image35" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?obelus</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/obelus24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image36" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?arrowr</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/arrowr24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image37" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?arrowl</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/arrowl24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image38" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?arrowup</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/arrowup24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image39" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?arrowd</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/arrowd24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image40" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?degreec</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/degreec24.png</value>
+          </prop>
+        </node>
+      </node>
+      <node oor:name="org.cpmpy.zaz.image41" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string">
+          <value>service:org.cpmpy.zaz?degreef</value>
+        </prop>
+        <node oor:name="UserDefinedImages">
+          <prop oor:name="ImageBigURL" oor:type="xs:string">
+            <value>%origin%/images/degreef24.png</value>
+          </prop>
+        </node>
+      </node>
+    </node>
+  </node>
+</oor:component-data>

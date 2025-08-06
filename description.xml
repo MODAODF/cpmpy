@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<description xmlns="http://openoffice.org/extensions/description/2006" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:d="http://openoffice.org/extensions/description/2006">
+  <identifier value="org.cpmpy.zaz"/>
+  <version value="0.1.0"/>
+  <display-name>
+    <name lang="en">Chinese Punctuation Marks</name>
+    <name lang="es">Signos de Puntuación Chinos</name>
+    <name lang="zh">中文標點符號工具列</name>
+  </display-name>
+  <extension-description>
+    <src lang="en" xlink:href="description/desc_en.txt"/>
+    <src lang="es" xlink:href="description/desc_es.txt"/>
+    <src lang="zh" xlink:href="description/desc_zh.txt"/>
+  </extension-description>
+  <icon>
+    <default xlink:href="images/logo.png"/>
+  </icon>
+  <publisher>
+    <name xlink:href="https://git.cuates.net/elmau" lang="en">elMau</name>
+    <name xlink:href="https://git.cuates.net/elmau" lang="es">elMau</name>
+  </publisher>
+  <registration>
+    <simple-license accept-by="user" suppress-on-update="true">
+      <license-text xlink:href="registration/license_en.txt" lang="en"/>
+      <license-text xlink:href="registration/license_es.txt" lang="es"/>
+    </simple-license>
+  </registration>
+</description>

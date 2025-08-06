@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<oor:component-data xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:oor="http://openoffice.org/2001/registry" oor:name="Accelerators" oor:package="org.openoffice.Office">
+  <node oor:name="PrimaryKeys"/>
+</oor:component-data>
