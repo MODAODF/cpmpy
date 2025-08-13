@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" xmlns:loext="urn:org:documentfoundation:names:experimental:office:xmlns:loext:1.0" manifest:version="1.2">
-  <manifest:file-entry manifest:full-path="cpmpy.py" manifest:media-type="application/vnd.sun.star.uno-component;type=Python"/>
-  <manifest:file-entry manifest:full-path="Addons.xcu" manifest:media-type="application/vnd.sun.star.configuration-data"/>
-  <manifest:file-entry manifest:full-path="Office/Accelerators.xcu" manifest:media-type="application/vnd.sun.star.configuration-data"/>
+  <manifest:file-entry manifest:full-path="cpmpy.py"
+	  manifest:media-type="application/vnd.sun.star.uno-component;type=Python"/>
+  <manifest:file-entry manifest:full-path="Addons.xcu"
+	  manifest:media-type="application/vnd.sun.star.configuration-data"/>
+  <manifest:file-entry manifest:full-path="Office/CalcWindowState.xcu"
+	  manifest:media-type="application/vnd.sun.star.configuration-data" />
+  <manifest:file-entry manifest:full-path="Office/WriterWindowState.xcu"
+	  manifest:media-type="application/vnd.sun.star.configuration-data" />
+  <manifest:file-entry manifest:full-path="Office/DrawWindowState.xcu"
+	  manifest:media-type="application/vnd.sun.star.configuration-data" />
+  <manifest:file-entry manifest:full-path="Office/ImpressWindowState.xcu"
+	  manifest:media-type="application/vnd.sun.star.configuration-data" />
+  <manifest:file-entry manifest:full-path="Office/Accelerators.xcu"
+          manifest:media-type="application/vnd.sun.star.configuration-data" />
 </manifest:manifest>

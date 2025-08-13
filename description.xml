@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <description xmlns="http://openoffice.org/extensions/description/2006" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:d="http://openoffice.org/extensions/description/2006">
   <identifier value="org.cpmpy.zaz"/>
-  <version value="0.1.0"/>
+	<version value="0.3.0"/>
   <display-name>
     <name lang="en">Chinese Punctuation Marks</name>
     <name lang="es">Signos de Puntuación Chinos</name>
-    <name lang="zh">中文標點符號工具列</name>
+    <name lang="zh-TW">中文標點符號工具列</name>
   </display-name>
   <extension-description>
     <src lang="en" xlink:href="description/desc_en.txt"/>
     <src lang="es" xlink:href="description/desc_es.txt"/>
-    <src lang="zh" xlink:href="description/desc_zh.txt"/>
+    <src lang="zh-TW" xlink:href="description/desc_zh_TW.txt"/>
   </extension-description>
   <icon>
     <default xlink:href="images/logo.png"/>
