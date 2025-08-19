@@ -67,16 +67,224 @@ MOVECURSOR = (
     'swxtextranges',
     )
 
+TOOLBAR_NAME = f'{ID_EXTENSION}_toolbar_lo'
+
+
+class ToolBarEvents():
+
+    def button_action(self, event, name):
+        data = name.split('_')
+        args = data[1]
+
+        doc = app.active
+        selection = app.current_selection
+        name = selection.ImplementationName.lower()
+
+        try:
+            opt = {'Symbols': args}
+            app.execute_dispatch(doc, 'InsertSymbol', opt)
+            if args in SYMBOLS2 and name in MOVECURSOR:
+                app.execute_dispatch(doc, 'GoLeft')
+        except Exception as e:
+            msg = f'UNO: {name}'
+            app.log.error(msg)
+            app.log.error(e)
+
+        return
+
+
+@app.catch_exception
+def _create_toolbar(symbols):
+    buttons = []
+    pushbutton = dict(
+        Type = 'PushButton',
+        Name = 'cmd_{}',
+        Label = '',
+        Width = 25,
+    )
+
+    for s in symbols:
+        data = s.split(' - ')
+        pb = pushbutton.copy()
+        pb['Label'] = data[0]
+        pb['Name'] = pb['Name'].format(data[0])
+        buttons.append(pb)
+
+    doc = app.active
+    lm = app.layout_manager(doc)
+    lm.create(TOOLBAR_NAME, buttons, ToolBarEvents)
+    print('ok')
+    return
+
+
+class Events():
+
+    def __init__(self, dialog):
+        self.d = dialog
+
+    def cmd_add_action(self, event):
+        symbol = self.d.txt_symbol.Model.Text.strip()
+        name = self.d.txt_name.Model.Text.strip()
+
+        if not symbol:
+            msg = 'The new symbol is required'
+            app.msgbox(msg)
+            return
+
+        if len(symbol) > 2:
+            msg = 'The maximum length is two'
+            app.msgbox(msg)
+            return
+
+        if not name:
+            msg = 'The name of symbol is required'
+            app.msgbox(msg)
+            return
+
+        symbols = self.d.lst_symbols.Model.StringItemList
+        for s in symbols:
+            if s.split(' - ')[0] == symbol:
+                msg = 'Symbol already exists'
+                app.msgbox(msg)
+                return
+        self.d.lst_symbols.Model.insertItemText(self.d.lst_symbols.ItemCount, f'{symbol} - {name}')
+
+        self.d.txt_symbol.Model.Text = ''
+        self.d.txt_name.Model.Text = ''
+
+        return
+
+    def cmd_save_action(self, event):
+        symbols = self.d.lst_symbols.Model.StringItemList
+        app.settings_save(ID_EXTENSION, {'symbols': symbols})
+        self.d.close()
+        _create_toolbar(symbols)
+        return
+
+    def lst_symbols_double_click(self, event):
+        pos = self.d.lst_symbols.SelectedItemPos
+        if pos > -1:
+            self.d.lst_symbols.Model.removeItem(pos)
+        return
+
 
 class CpmPY(unohelper.Base, XJobExecutor):
 
     def __init__(self, ctx):
         self.ctx = ctx
 
-    @app.catch_exception
+    def _add_new_symbol(self):
+        properties = {
+            'Title': 'Add New Symbol',
+            'Width': 170,
+            'Height': 150,
+        }
+        dialog = app.create_dialog_box(properties)
+        dialog.events = Events
+
+        properties = {
+            'Type': 'Label',
+            'Name': 'lbl_symbol',
+            'Label': 'New symbol: ',
+            'VerticalAlign': 1,
+            'Width': 50,
+            'Height': 15,
+            'X': 5,
+            'Y': 5,
+            #  'Border': 1,
+        }
+        dialog.add_control(properties)
+
+        properties = {
+            'Type': 'Label',
+            'Name': 'lbl_name',
+            'Label': 'Set name: ',
+            'VerticalAlign': 1,
+            'Width': 50,
+            'Height': 15,
+            'X': 5,
+            'Y': 25,
+            #  'Border': 1,
+        }
+        dialog.add_control(properties)
+
+        properties = {
+            'Type': 'Label',
+            'Name': 'lbl_symbols',
+            'Label': 'Symbols: ',
+            'VerticalAlign': 1,
+            'Width': 50,
+            'Height': 15,
+            'X': 5,
+            'Y': 65,
+            #  'Border': 1,
+        }
+        dialog.add_control(properties)
+
+        properties = {
+            'Type': 'Text',
+            'Name': 'txt_symbol',
+            'Width': 50,
+            'Height': 15,
+            'X': 60,
+            'Y': 5,
+        }
+        dialog.add_control(properties)
+
+        properties = {
+            'Type': 'Text',
+            'Name': 'txt_name',
+            'Width': 100,
+            'Height': 15,
+            'X': 60,
+            'Y': 25,
+        }
+        dialog.add_control(properties)
+
+        properties = {
+            'Type': 'Button',
+            'Name': 'cmd_add',
+            'Label': 'Add',
+            'Width': 50,
+            'Height': 15,
+            'X': 60,
+            'Y': 45,
+        }
+        dialog.add_control(properties)
+
+        properties = {
+            'Type': 'ListBox',
+            'Name': 'lst_symbols',
+            'Width': 100,
+            'Height': 60,
+            'X': 60,
+            'Y': 65,
+        }
+        lst = dialog.add_control(properties)
+        symbols = app.settings_read(ID_EXTENSION).get('symbols', ())
+        lst.Model.StringItemList = symbols
+
+        properties = {
+            'Type': 'Button',
+            'Name': 'cmd_save',
+            'Label': 'Save',
+            'Width': 50,
+            'Height': 15,
+            'X': 60,
+            'Y': 130,
+        }
+        dialog.add_control(properties)
+
+        dialog.open()
+        #  app.log.info('New Symbol')
+        return
+
     def trigger(self, args):
+        if args == 'addsymbol':
+            self._add_new_symbol()
+            return
+
         doc = app.active
-        #  type_doc = app.get_type(doc)
         selection = app.current_selection
         name = selection.ImplementationName.lower()
 
@@ -91,10 +299,6 @@ class CpmPY(unohelper.Base, XJobExecutor):
             app.log.error(msg)
             app.log.error(e)
 
-        #  cursor = doc.CurrentController.ViewCursor
-        #  doc.Text.insertString(cursor, SYMBOLS[args], False)
-        #  if args in SYMBOLS2:
-            #  cursor.goLeft(1, False)
         return
 
 

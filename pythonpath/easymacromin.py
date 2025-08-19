@@ -1,17 +1,25 @@
 #!/usr/bin/env python
 
 import getpass
+import json
 import logging
 import os
 import platform
 
 from functools import wraps
+from pathlib import Path
 from typing import Any
 
 import uno
+import unohelper
 
+from com.sun.star.awt import XActionListener
 from com.sun.star.awt import MessageBoxButtons
+from com.sun.star.awt import XMouseListener
 from com.sun.star.beans import PropertyValue
+from com.sun.star.lang import XEventListener
+
+from layoutmanager import LOLayoutManager
 
 
 _CTX = None
@@ -157,3 +165,169 @@ def current_region(cell):
     cursor.collapseToCurrentRegion()
     rango = cell.Spreadsheet[cursor.AbsoluteName]
     return rango
+
+
+def set_properties(model, properties):
+    if 'X' in properties:
+        properties['PositionX'] = properties.pop('X')
+    if 'Y' in properties:
+        properties['PositionY'] = properties.pop('Y')
+    keys = tuple(properties.keys())
+    values = tuple(properties.values())
+    model.setPropertyValues(keys, values)
+    return
+
+
+def get_path(name: str='UserConfig'):
+    ps = _CTX.getValueByName('/singletons/com.sun.star.util.thePathSettings')
+    return to_system(getattr(ps, name))
+
+
+def settings_save(prefix, data):
+    FILE_NAME_SETTING = f'zaz-{prefix}.json'
+    path = Path(get_path()) / FILE_NAME_SETTING
+    data_json = json.dumps(data, indent=4, ensure_ascii=False, sort_keys=True)
+    result = bool(Path(path).write_text(data_json, encoding='utf-8'))
+    return result
+
+
+def settings_read(prefix):
+    FILE_NAME_SETTING = f'zaz-{prefix}.json'
+    data = {}
+    path = Path(get_path()) / FILE_NAME_SETTING
+    if Path(path).exists():
+        data = json.loads(Path(path).read_text(encoding='utf-8'))
+    return data
+
+
+class EventsListenerBase(unohelper.Base, XEventListener):
+
+    def __init__(self, controller, name):
+        self._controller = controller
+        self._name = name
+
+    @property
+    def name(self):
+        return self._name
+
+    def disposing(self, event):
+        pass
+
+
+class EventsButton(EventsListenerBase, XActionListener):
+    def __init__(self, controller, name):
+        super().__init__(controller, name)
+
+    def actionPerformed(self, event):
+        event_name = f'{self.name}_action'
+        if hasattr(self._controller, event_name):
+            getattr(self._controller, event_name)(event)
+        return
+
+
+class EventsMouse(EventsListenerBase, XMouseListener):
+
+    def __init__(self, controller, name):
+        super().__init__(controller, name)
+
+    def mousePressed(self, event):
+        event_name = f'{self._name}_click'
+        if event.ClickCount == 2:
+            event_name = f'{self._name}_double_click'
+        if hasattr(self._controller, event_name):
+            getattr(self._controller, event_name)(event)
+        return
+
+
+class DialogBox():
+    MODELS = {
+        'label': 'com.sun.star.awt.UnoControlFixedTextModel',
+        'text': 'com.sun.star.awt.UnoControlEditModel',
+        'button': 'com.sun.star.awt.UnoControlButtonModel',
+        'listbox': 'com.sun.star.awt.UnoControlListBoxModel',
+    }
+
+    def __init__(self, properties: dict={}):
+        self._d = self._create(properties)
+        self._events = None
+
+    def _create(self, properties: dict):
+        path = properties.pop('Path', '')
+        if path:
+            dialog = self._create_from_path(path)
+        else:
+            dialog = self._create_from_properties(properties)
+        return dialog
+
+    def _create_from_path(self, path: str):
+        SERVICE = 'com.sun.star.awt.DialogProvider'
+        dp = create_instance(SERVICE, True)
+        dialog = dp.createDialog(Path(path).as_uri())
+        return dialog
+
+    def _create_from_properties(self, properties: dict):
+        SERVICE_DIALOG = 'com.sun.star.awt.UnoControlDialog'
+        dialog = create_instance(SERVICE_DIALOG, True)
+        model = create_instance(f'{SERVICE_DIALOG}Model', True)
+
+        properties['Width'] = properties.get('Width', 200)
+        properties['Height'] = properties.get('Height', 150)
+
+        set_properties(model, properties)
+        dialog.setModel(model)
+        dialog.setVisible(False)
+        toolkit = create_instance('com.sun.star.awt.Toolkit', True)
+        dialog.createPeer(toolkit, None)
+        return dialog
+
+    def _connect_listeners(self):
+        for control in self._d.Controls:
+            self._add_listeners(control)
+        return
+
+    def _add_listeners(self, control):
+        name = control.Model.Name
+        listeners = {
+            'addActionListener': EventsButton,
+            'addMouseListener': EventsMouse,
+        }
+        # ~ log.debug(control.ImplementationName)
+        for method, custom_events in listeners.items():
+            if hasattr(control, method):
+                getattr(control, method)(custom_events(self.events, name))
+        return
+
+    @property
+    def events(self):
+        return self._events
+    @events.setter
+    def events(self, controllers):
+        self._events = controllers(self)
+        self._connect_listeners()
+
+    def add_control(self, properties):
+        tipo = properties.pop('Type').lower()
+        model = self._d.Model.createInstance(self.MODELS[tipo])
+        set_properties(model, properties)
+        name = properties['Name']
+        self._d.Model.insertByName(name, model)
+        control = self._d.getControl(name)
+        if self._events:
+            self._add_listeners(control)
+        setattr(self, name, control)
+        return control
+
+    def open(self):
+        return self._d.execute()
+
+    def close(self):
+        return self._d.endDialog(0)
+
+
+def create_dialog_box(properties: dict={}):
+    return DialogBox(properties)
+
+
+def layout_manager(doc):
+    lm = LOLayoutManager(doc.CurrentController.Frame)
+    return lm

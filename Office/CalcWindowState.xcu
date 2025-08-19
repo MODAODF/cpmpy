@@ -25,7 +25,7 @@ oor:name="CalcWindowState"
 oor:package="org.openoffice.Office.UI">
     <node oor:name="UIElements">
         <node oor:name="States">
-            <node oor:name="private:resource/toolbar/addon_org.cpmpy.zaz" oor:op="replace">
+            <node oor:name="private:resource/toolbar/addon_org.cpmpy.zaz.toolbar" oor:op="replace">
                 <prop oor:name="UIName" oor:type="xs:string">
                     <value xml:lang="zh-TW">中文標點符號工具列</value>
                     <value xml:lang="es">Signos de Puntuación Chinos</value>
