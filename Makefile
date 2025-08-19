@@ -24,3 +24,6 @@ FILES = \
 all: $(FILES)
 	$(shell ./update_version.sh)
 	zip -r $(PRJNAME)-$(VERNUM).oxt $(FILES) VERSION locales
+
+pot:
+	pygettext3 --output-dir locales -o cpmpy.pot cpmpy.py

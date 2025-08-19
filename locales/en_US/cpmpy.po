@@ -1,0 +1,44 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR ORGANIZATION
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: cpmpy\n"
+"POT-Creation-Date: 2025-08-19 14:57+0800\n"
+"PO-Revision-Date: 2025-08-19 14:41+0800\n"
+"Last-Translator: Dev Lo <lodev@ossii.com.tw>\n"
+"Language-Team: English\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: pygettext.py 1.5\n"
+
+#: cpmpy.py:190
+msgid "Add New Symbol"
+msgstr "Add New Symbol"
+
+#: cpmpy.py:200
+msgid "New symbol: "
+msgstr "New Symbol:"
+
+#: cpmpy.py:213
+msgid "Symbol name: "
+msgstr "Symbol name:"
+
+#: cpmpy.py:226
+msgid ""
+"Current Symbols:\n"
+"(Double click to remove)"
+msgstr ""
+"Current Symbols:\n"
+"(Double click to remove)"
+
+#: cpmpy.py:259
+msgid "Add"
+msgstr "Add"
+
+#: cpmpy.py:282
+msgid "Save"
+msgstr "Save"

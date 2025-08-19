@@ -2,12 +2,24 @@ import uno
 import unohelper
 from com.sun.star.task import XJobExecutor
 
+import sys,gettext,locale
+from os.path import abspath,dirname,join,realpath
 
 import easymacromin as app
 
 
 ID_EXTENSION = 'org.cpmpy.zaz'
 SERVICE = ('com.sun.star.task.Job',)
+
+APPNAME = 'cpmpy'
+#PATH_EXT = app.paths.extension(ID_EXTENSION)
+#PATH_LOCALES = app.paths.join(PATH_EXT, 'locales')
+PATH_EXT = abspath(dirname(realpath(__file__)))
+PATH_LOCALES = join(PATH_EXT, "locales")
+
+
+t = gettext.translation(APPNAME, PATH_LOCALES)
+_ = t.gettext
 
 SYMBOLS = {
     'comma': '，',
@@ -175,7 +187,7 @@ class CpmPY(unohelper.Base, XJobExecutor):
 
     def _add_new_symbol(self):
         properties = {
-            'Title': 'Add New Symbol',
+            'Title': _('Add New Symbol'),
             'Width': 170,
             'Height': 150,
         }
@@ -185,7 +197,7 @@ class CpmPY(unohelper.Base, XJobExecutor):
         properties = {
             'Type': 'Label',
             'Name': 'lbl_symbol',
-            'Label': 'New symbol: ',
+            'Label': _('New symbol: '),
             'VerticalAlign': 1,
             'Width': 50,
             'Height': 15,
@@ -198,7 +210,7 @@ class CpmPY(unohelper.Base, XJobExecutor):
         properties = {
             'Type': 'Label',
             'Name': 'lbl_name',
-            'Label': 'Set name: ',
+            'Label': _('Symbol name: '),
             'VerticalAlign': 1,
             'Width': 50,
             'Height': 15,
@@ -211,7 +223,7 @@ class CpmPY(unohelper.Base, XJobExecutor):
         properties = {
             'Type': 'Label',
             'Name': 'lbl_symbols',
-            'Label': 'Symbols: ',
+            'Label': _("Current Symbols:\n(Double click to remove)"),
             'VerticalAlign': 1,
             'Width': 50,
             'Height': 15,
@@ -244,7 +256,7 @@ class CpmPY(unohelper.Base, XJobExecutor):
         properties = {
             'Type': 'Button',
             'Name': 'cmd_add',
-            'Label': 'Add',
+            'Label': _('Add'),
             'Width': 50,
             'Height': 15,
             'X': 60,
@@ -267,7 +279,7 @@ class CpmPY(unohelper.Base, XJobExecutor):
         properties = {
             'Type': 'Button',
             'Name': 'cmd_save',
-            'Label': 'Save',
+            'Label': _('Save'),
             'Width': 50,
             'Height': 15,
             'X': 60,
