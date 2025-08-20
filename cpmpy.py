@@ -177,6 +177,9 @@ class Events():
         pos = self.d.lst_symbols.SelectedItemPos
         if pos > -1:
             self.d.lst_symbols.Model.removeItem(pos)
+            updated_syms = self.d.lst_symbols.Model.StringItemList
+            app.settings_save(ID_EXTENSION, {'symbols': updated_syms})
+            _create_toolbar(updated_syms)
         return
 
 
@@ -188,8 +191,8 @@ class CpmPY(unohelper.Base, XJobExecutor):
     def _add_new_symbol(self):
         properties = {
             'Title': _('Add New Symbol'),
-            'Width': 170,
-            'Height': 150,
+            'Width': 200,
+            'Height': 180,
         }
         dialog = app.create_dialog_box(properties)
         dialog.events = Events
@@ -223,9 +226,9 @@ class CpmPY(unohelper.Base, XJobExecutor):
         properties = {
             'Type': 'Label',
             'Name': 'lbl_symbols',
-            'Label': _("Current Symbols:\n(Double click to remove)"),
+            'Label': _("Current Symbols: (Double click on an item to remove it)"),
             'VerticalAlign': 1,
-            'Width': 50,
+            'Width': 170,
             'Height': 15,
             'X': 5,
             'Y': 65,
@@ -270,7 +273,7 @@ class CpmPY(unohelper.Base, XJobExecutor):
             'Width': 100,
             'Height': 60,
             'X': 60,
-            'Y': 65,
+            'Y': 80,
         }
         lst = dialog.add_control(properties)
         symbols = app.settings_read(ID_EXTENSION).get('symbols', ())
@@ -283,7 +286,7 @@ class CpmPY(unohelper.Base, XJobExecutor):
             'Width': 50,
             'Height': 15,
             'X': 60,
-            'Y': 130,
+            'Y': 160,
         }
         dialog.add_control(properties)
 
