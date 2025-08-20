@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: cpmpy\n"
-"POT-Creation-Date: 2025-08-19 15:02+0800\n"
-"PO-Revision-Date: 2025-08-19 14:39+0800\n"
+"POT-Creation-Date: 2025-08-20 10:14+0800\n"
+"PO-Revision-Date: 2025-08-20 10:15+0800\n"
 "Last-Translator: Dev Lo <lodev@ossii.com.tw>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: \n"
@@ -28,12 +28,9 @@ msgid "Symbol name: "
 msgstr "符號名稱："
 
 #: cpmpy.py:226
-msgid ""
-"Current Symbols:\n"
-"(Double click to remove)"
+msgid "Current Symbols: (Double click on an item to remove it)"
 msgstr ""
-"現有的符號：\n"
-"（雙擊以移除）"
+"現有的符號：（雙擊以移除該項目）"
 
 #: cpmpy.py:259
 msgid "Add"
