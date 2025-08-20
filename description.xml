@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <description xmlns="http://openoffice.org/extensions/description/2006" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:d="http://openoffice.org/extensions/description/2006">
   <identifier value="org.cpmpy.zaz"/>
-	<version value="0.3.0"/>
+	<version value="0.3.3"/>
   <display-name>
     <name lang="en">Chinese Punctuation Marks</name>
     <name lang="es">Signos de Puntuación Chinos</name>
