@@ -1,25 +1,15 @@
+import math
+
 import uno
 import unohelper
 from com.sun.star.task import XJobExecutor
 
-import sys,gettext,locale
-from os.path import abspath,dirname,join,realpath
-
 import easymacromin as app
 
 
+_ = None
 ID_EXTENSION = 'org.cpmpy.zaz'
 SERVICE = ('com.sun.star.task.Job',)
-
-APPNAME = 'cpmpy'
-#PATH_EXT = app.paths.extension(ID_EXTENSION)
-#PATH_LOCALES = app.paths.join(PATH_EXT, 'locales')
-PATH_EXT = abspath(dirname(realpath(__file__)))
-PATH_LOCALES = join(PATH_EXT, "locales")
-
-
-t = gettext.translation(APPNAME, PATH_LOCALES)
-_ = t.gettext
 
 SYMBOLS = {
     'comma': '，',
@@ -79,53 +69,76 @@ MOVECURSOR = (
     'swxtextranges',
     )
 
-TOOLBAR_NAME = f'{ID_EXTENSION}_toolbar_lo'
+CUSTOM = []
+
+gainsboro = 14474460
 
 
-class ToolBarEvents():
+class EventsLabel():
+    COLOR = 15794160
 
-    def button_action(self, event, name):
-        data = name.split('_')
-        args = data[1]
+    def __init__(self, dialog):
+        self.d = dialog
 
+    def label_click(self, event):
+        for i in range(len(CUSTOM)):
+            label_name = f'lbl_symbol_{i}'
+            label = getattr(self.d, label_name)
+            label.Model.BackgroundColor = gainsboro
+
+        event.Source.Model.BackgroundColor = self.COLOR
+        setattr(self.d, 'last_label', event.Source.Model)
+        return
+
+    def label_double_click(self, event):
         doc = app.active
-        selection = app.current_selection
-        name = selection.ImplementationName.lower()
-
+        symbol = event.Source.Model.Label
         try:
-            opt = {'Symbols': args}
+            opt = {'Symbols': symbol}
             app.execute_dispatch(doc, 'InsertSymbol', opt)
-            if args in SYMBOLS2 and name in MOVECURSOR:
-                app.execute_dispatch(doc, 'GoLeft')
         except Exception as e:
-            msg = f'UNO: {name}'
-            app.log.error(msg)
             app.log.error(e)
-
+        self.d.close()
         return
 
 
-@app.catch_exception
-def _create_toolbar(symbols):
-    buttons = []
-    pushbutton = dict(
-        Type = 'PushButton',
-        Name = 'cmd_{}',
-        Label = '',
-        Width = 25,
-    )
+def _add_symbol(dialog, symbol, name):
+    global CUSTOM
 
-    for s in symbols:
-        data = s.split(' - ')
-        pb = pushbutton.copy()
-        pb['Label'] = data[0]
-        pb['Name'] = pb['Name'].format(data[0])
-        buttons.append(pb)
+    x = 5
+    y = 95
+    w = 20
+    h = 20
+    step = 10
+    count = len(CUSTOM)
+    res = count % step
+    floor = math.floor(count / step)
+    if res:
+        x += w * res
+    if floor:
+        y += h * floor
 
-    doc = app.active
-    lm = app.layout_manager(doc)
-    lm.create(TOOLBAR_NAME, buttons, ToolBarEvents)
-    print('ok')
+    CUSTOM.append((symbol, name))
+
+    properties = {
+        'Type': 'Label',
+        'Name': f'lbl_symbol_{count}',
+        'Label': symbol,
+        'VerticalAlign': 1,
+        'Align': 1,
+        'Width': 15,
+        'Height': 15,
+        'Border': 1,
+        'X': x,
+        'Y': y,
+        'Tag': str(count),
+        'HelpText': name,
+        'BackgroundColor': gainsboro,
+        'FontWeight': 150,
+    }
+    label = dialog.add_control(properties)
+    label.addMouseListener(app.EventsMouse(EventsLabel(dialog), 'label'))
+
     return
 
 
@@ -133,53 +146,72 @@ class Events():
 
     def __init__(self, dialog):
         self.d = dialog
+        self.d.last_label = None
 
-    def cmd_add_action(self, event):
-        symbol = self.d.txt_symbol.Model.Text.strip()
-        name = self.d.txt_name.Model.Text.strip()
+    @app.catch_exception
+    def cmd_add_click(self, event):
+        symbol = self.d.txt_new_symbol.Model.Text.strip()
+        name = self.d.txt_new_name.Model.Text.strip()
 
         if not symbol:
-            msg = 'The new symbol is required'
+            msg = _('The new symbol is required')
             app.msgbox(msg)
             return
 
         if len(symbol) > 2:
-            msg = 'The maximum length is two'
+            msg = _('The maximum length is two')
             app.msgbox(msg)
             return
 
         if not name:
-            msg = 'The name of symbol is required'
+            msg = _('The name of symbol is required')
             app.msgbox(msg)
             return
 
-        symbols = self.d.lst_symbols.Model.StringItemList
-        for s in symbols:
-            if s.split(' - ')[0] == symbol:
-                msg = 'Symbol already exists'
-                app.msgbox(msg)
-                return
-        self.d.lst_symbols.Model.insertItemText(self.d.lst_symbols.ItemCount, f'{symbol} - {name}')
+        _add_symbol(self.d, symbol, name)
 
-        self.d.txt_symbol.Model.Text = ''
-        self.d.txt_name.Model.Text = ''
+        self.d.txt_new_symbol.Model.Text = ''
+        self.d.txt_new_name.Model.Text = ''
 
         return
 
-    def cmd_save_action(self, event):
-        symbols = self.d.lst_symbols.Model.StringItemList
-        app.settings_save(ID_EXTENSION, {'symbols': symbols})
+    def cmd_save_click(self, event):
+        app.settings_save(ID_EXTENSION, {'symbols': CUSTOM})
         self.d.close()
-        _create_toolbar(symbols)
         return
 
-    def lst_symbols_double_click(self, event):
-        pos = self.d.lst_symbols.SelectedItemPos
-        if pos > -1:
-            self.d.lst_symbols.Model.removeItem(pos)
-            updated_syms = self.d.lst_symbols.Model.StringItemList
-            app.settings_save(ID_EXTENSION, {'symbols': updated_syms})
-            _create_toolbar(updated_syms)
+    def _remove_symbol(self):
+        global CUSTOM
+
+        count = len(CUSTOM) - 1
+        index = int(self.d.last_label.Tag)
+        CUSTOM.pop(index)
+
+        self.d.last_label.BackgroundColor = gainsboro
+        self.d.remove_control(f'lbl_symbol_{count}')
+
+        i = index
+        for symbol, name in CUSTOM[index:]:
+            label_name = f'lbl_symbol_{i}'
+            label = getattr(self.d, label_name)
+            label.Model.Tag = i
+            label.Model.Label = symbol
+            label.Model.HelpText = name
+            i += 1
+
+        self.d.last_label = None
+
+        return
+
+    def cmd_delete_click(self, event):
+        if self.d.last_label is None:
+            msg = _('Select the symbol to be deleted')
+            app.msgbox(msg)
+            return
+
+        msg = _('Are you sure you want to delete the selected symbol?')
+        if app.question(msg):
+            self._remove_symbol()
         return
 
 
@@ -187,97 +219,99 @@ class CpmPY(unohelper.Base, XJobExecutor):
 
     def __init__(self, ctx):
         self.ctx = ctx
+        app.init()
 
-    def _add_new_symbol(self):
+    def _set_custom_symbols(self, dialog):
+        symbols = app.settings_read(ID_EXTENSION).get('symbols', [])
+
+        for s, n in symbols:
+            _add_symbol(dialog, s, n)
+
+        return
+
+    @app.catch_exception
+    def _custom_symbols(self):
+        global _, CUSTOM
+
+        path_extension = app.get_path_extension(ID_EXTENSION)
+        path_images = f'{path_extension}/images'
+        _ = app.install_locales(path_extension, 'cpmpy', 'locales')
+
         properties = {
-            'Title': _('Add New Symbol'),
-            'Width': 200,
-            'Height': 180,
+            'Title': _('Custom Symbols'),
+            'Width': 205,
+            'Height': 220,
         }
         dialog = app.create_dialog_box(properties)
         dialog.events = Events
+        dialog.path_images = path_images
 
         properties = {
             'Type': 'Label',
-            'Name': 'lbl_symbol',
+            'Name': 'lbl_new_symbol',
             'Label': _('New symbol: '),
             'VerticalAlign': 1,
-            'Width': 50,
+            'Align': 2,
+            'Width': 40,
             'Height': 15,
             'X': 5,
             'Y': 5,
-            #  'Border': 1,
+            'Border': 1,
         }
-        dialog.add_control(properties)
-
-        properties = {
-            'Type': 'Label',
-            'Name': 'lbl_name',
-            'Label': _('Symbol name: '),
-            'VerticalAlign': 1,
-            'Width': 50,
-            'Height': 15,
-            'X': 5,
-            'Y': 25,
-            #  'Border': 1,
-        }
-        dialog.add_control(properties)
-
-        properties = {
-            'Type': 'Label',
-            'Name': 'lbl_symbols',
-            'Label': _("Current Symbols: (Double click on an item to remove it)"),
-            'VerticalAlign': 1,
-            'Width': 170,
-            'Height': 15,
-            'X': 5,
-            'Y': 65,
-            #  'Border': 1,
-        }
-        dialog.add_control(properties)
+        lbl_new_symbol = dialog.add_control(properties)
 
         properties = {
             'Type': 'Text',
-            'Name': 'txt_symbol',
-            'Width': 50,
+            'Name': 'txt_new_symbol',
+            'Width': 20,
             'Height': 15,
-            'X': 60,
-            'Y': 5,
         }
-        dialog.add_control(properties)
+        txt_new_symbol = dialog.add_control(properties)
+
+        properties = {
+            'Type': 'Label',
+            'Name': 'lbl_new_name',
+            'Label': _('Name: '),
+            'VerticalAlign': 1,
+            'Align': 2,
+            'Width': 25,
+            'Height': 15,
+            'Border': 1,
+        }
+        lbl_new_name = dialog.add_control(properties)
 
         properties = {
             'Type': 'Text',
-            'Name': 'txt_name',
-            'Width': 100,
+            'Name': 'txt_new_name',
+            'Width': 65,
             'Height': 15,
-            'X': 60,
-            'Y': 25,
         }
-        dialog.add_control(properties)
+        txt_new_name = dialog.add_control(properties)
 
         properties = {
             'Type': 'Button',
             'Name': 'cmd_add',
-            'Label': _('Add'),
-            'Width': 50,
+            'Width': 15,
             'Height': 15,
-            'X': 60,
-            'Y': 45,
+            'ImageURL': 'add-symbol.svg',
         }
-        dialog.add_control(properties)
+        cmd_add = dialog.add_control(properties)
 
         properties = {
-            'Type': 'ListBox',
-            'Name': 'lst_symbols',
-            'Width': 100,
-            'Height': 60,
-            'X': 60,
-            'Y': 80,
+            'Type': 'Line',
+            'Name': 'line_1',
+            'Width': 195,
+            'Height': 10,
         }
-        lst = dialog.add_control(properties)
-        symbols = app.settings_read(ID_EXTENSION).get('symbols', ())
-        lst.Model.StringItemList = symbols
+        line_1 = dialog.add_control(properties)
+
+        properties = {
+            'Type': 'Line',
+            'Name': 'line_2',
+            'Width': 195,
+            'Height': 10,
+        }
+        line_2 = dialog.add_control(properties)
 
         properties = {
             'Type': 'Button',
@@ -285,18 +319,80 @@ class CpmPY(unohelper.Base, XJobExecutor):
             'Label': _('Save'),
             'Width': 50,
             'Height': 15,
-            'X': 60,
+            'ImageURL': 'save.svg',
+            'X': 78,
+            'Y': 185,
+        }
+        cmd_save = dialog.add_control(properties)
+
+        properties = {
+            'Type': 'Button',
+            'Name': 'cmd_delete',
+            'Label': '',
+            'Width': 15,
+            'Height': 15,
+            'ImageURL': 'delete.svg',
+            'X': 185,
             'Y': 160,
         }
         dialog.add_control(properties)
 
+        properties = {
+            'Type': 'Label',
+            'Name': 'lbl_instru1',
+            'Label': _('Double-click a symbol to insert into the document.'),
+            'VerticalAlign': 1,
+            'Align': 0,
+            'Width': 180,
+            'Height': 15,
+            'Border': 0,
+        }
+        lbl_instru1 = dialog.add_control(properties)
+
+        properties = {
+            'Type': 'Label',
+            'Name': 'lbl_instru2',
+            'Label': _('Click a symbol then click Delete to delete a symbol.'),
+            'VerticalAlign': 1,
+            'Align': 0,
+            'Width': 180,
+            'Height': 15,
+            'Border': 0,
+        }
+        lbl_instru2 = dialog.add_control(properties)
+
+        properties = {
+            'Type': 'Label',
+            'Name': 'lbl_instru3',
+            'Label': _('Remember to save after adding or deleting symbols.'),
+            'VerticalAlign': 1,
+            'Align': 0,
+            'Width': 180,
+            'Height': 15,
+            'Border': 0,
+        }
+        lbl_instru3 = dialog.add_control(properties)
+
+        dialog.move(txt_new_symbol, lbl_new_symbol, x=5, y=0)
+        dialog.move(lbl_new_name, txt_new_symbol, x=10, y=0)
+        dialog.move(txt_new_name, lbl_new_name, x=5, y=0)
+        dialog.move(cmd_add, txt_new_name, x=10, y=0)
+        dialog.move(lbl_instru1, lbl_new_symbol)
+        dialog.move(lbl_instru2, lbl_instru1)
+        dialog.move(lbl_instru3, lbl_instru2)
+        dialog.move(line_1, lbl_instru3)
+        dialog.move(line_2, line_1, x=0, y=80)
+
+        self._set_custom_symbols(dialog)
+
         dialog.open()
-        #  app.log.info('New Symbol')
+        CUSTOM = []
+
         return
 
     def trigger(self, args):
         if args == 'addsymbol':
-            self._add_new_symbol()
+            self._custom_symbols()
             return
 
         doc = app.active

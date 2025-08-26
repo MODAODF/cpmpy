@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 
 import getpass
+import gettext
 import json
 import logging
 import os
@@ -19,7 +20,7 @@ from com.sun.star.awt import XMouseListener
 from com.sun.star.beans import PropertyValue
 from com.sun.star.lang import XEventListener
 
-from layoutmanager import LOLayoutManager
+from com.sun.star.awt.MessageBoxResults import YES
 
 
 _CTX = None
@@ -37,6 +38,8 @@ IS_MAC = OS == 'Darwin'
 IS_FLATPAK = bool(os.getenv("FLATPAK_ID", ""))
 IS_APPIMAGE = bool(os.getenv("APPIMAGE", ""))
 TITLE = 'LibreOffice'
+LANGUAGE = ''
+LANG = ''
 
 
 _LOG_FORMAT = '%(asctime)s - %(levelname)s - %(message)s'
@@ -58,7 +61,7 @@ class MessageBoxType():
         import MESSAGEBOX, INFOBOX, WARNINGBOX, ERRORBOX, QUERYBOX
 
 
-def _init():
+def init():
     global _CTX, _SM
 
     _CTX = uno.getComponentContext()
@@ -78,9 +81,6 @@ def catch_exception(f: Any):
 
 
 def create_instance(name: str, with_context: bool=False, arguments: Any=None) -> Any:
-    if _CTX is None:
-        _init()
-
     if with_context:
         instance = _SM.createInstanceWithContext(name, _CTX)
     elif arguments:
@@ -88,6 +88,46 @@ def create_instance(name: str, with_context: bool=False, arguments: Any=None) ->
     else:
         instance = _SM.createInstance(name)
     return instance
+
+
+def mri(obj: Any) -> None:
+    m = create_instance('mytools.Mri')
+    if m is None:
+        msg = 'Extension MRI not found'
+        log.error(msg)
+        return
+
+    if hasattr(obj, 'obj'):
+        obj = obj.obj
+    m.inspect(obj)
+    return
+
+
+def get_app_config(node_name: str, key: str='', update: bool=False):
+    name = 'com.sun.star.configuration.ConfigurationProvider'
+    service = 'com.sun.star.configuration.ConfigurationAccess'
+    if update:
+        service = 'com.sun.star.configuration.ConfigurationUpdateAccess'
+    cp = create_instance(name, True)
+    node = PropertyValue(Name='nodepath', Value=node_name)
+    try:
+        ca = cp.createInstanceWithArguments(service, (node,))
+        if ca and not key:
+            return ca
+        if ca and ca.hasByName(key):
+            return ca.getPropertyValue(key)
+    except Exception as e:
+        error.log(e)
+        return ''
+
+
+def get_lang():
+    global LANGUAGE, LANG
+
+    if not LANGUAGE:
+        LANGUAGE = get_app_config('org.openoffice.Setup/L10N/', 'ooLocale')
+        LANG = LANGUAGE.split('-')[0]
+    return
 
 
 def dict_to_property(values: dict, uno_any: bool=False):
@@ -109,6 +149,12 @@ def msgbox(message: Any, title: str=TITLE, \
     parent = toolkit.getDesktopWindow()
     box = toolkit.createMessageBox(parent, type_message_box, buttons, title, str(message))
     return box.execute()
+
+
+def question(message: str, title: str=TITLE) -> bool:
+    buttons = MessageBoxButtons.BUTTONS_YES_NO
+    result = msgbox(message, title, buttons, MessageBoxType.QUERYBOX)
+    return result == YES
 
 
 def execute_dispatch(doc: Any, command: str, args: dict={}) -> None:
@@ -183,6 +229,11 @@ def get_path(name: str='UserConfig'):
     return to_system(getattr(ps, name))
 
 
+def get_path_extension(id_ext: str):
+    pip = _CTX.getValueByName('/singletons/com.sun.star.deployment.PackageInformationProvider')
+    return to_system(pip.getPackageLocation(id_ext))
+
+
 def settings_save(prefix, data):
     FILE_NAME_SETTING = f'zaz-{prefix}.json'
     path = Path(get_path()) / FILE_NAME_SETTING
@@ -245,11 +296,13 @@ class DialogBox():
         'text': 'com.sun.star.awt.UnoControlEditModel',
         'button': 'com.sun.star.awt.UnoControlButtonModel',
         'listbox': 'com.sun.star.awt.UnoControlListBoxModel',
+        'line': 'com.sun.star.awt.UnoControlFixedLineModel',
     }
 
     def __init__(self, properties: dict={}):
         self._d = self._create(properties)
         self._events = None
+        self._path_images = ''
 
     def _create(self, properties: dict):
         path = properties.pop('Path', '')
@@ -305,9 +358,34 @@ class DialogBox():
         self._events = controllers(self)
         self._connect_listeners()
 
+    @property
+    def path_images(self):
+        return self._path_images
+    @path_images.setter
+    def path_images(self, value):
+        self._path_images = value
+
+    def _set_image_url(self, image: str):
+        if Path(image).exists():
+            path_image = Path(image).to_url()
+        else:
+            path_image = f'{self.path_images}/{image}'
+        return path_image
+
+    def _special_properties(self, tipo, properties):
+        if tipo == 'button':
+            if 'ImageURL' in properties:
+                properties['ImageURL'] = self._set_image_url(properties['ImageURL'])
+                properties['ImageAlign'] = properties.get('ImageAlign', 0)
+            properties['FocusOnClick'] = properties.get('FocusOnClick', False)
+            return properties
+
+        return properties
+
     def add_control(self, properties):
         tipo = properties.pop('Type').lower()
         model = self._d.Model.createInstance(self.MODELS[tipo])
+        properties = self._special_properties(tipo, properties)
         set_properties(model, properties)
         name = properties['Name']
         self._d.Model.insertByName(name, model)
@@ -317,17 +395,49 @@ class DialogBox():
         setattr(self, name, control)
         return control
 
+    def remove_control(self, name):
+        self._d.Model.removeByName(name)
+        return
+
     def open(self):
         return self._d.execute()
 
     def close(self):
         return self._d.endDialog(0)
 
+    def move(self, control, base, x=0, y=5):
+        if x:
+            x = base.Model.PositionX + base.Model.Width + x
+        else:
+            x = base.Model.PositionX
+
+        if y:
+            y = base.Model.PositionY + base.Model.Height + y
+        else:
+            y = base.Model.PositionY
+
+        control.Model.PositionX = x
+        control.Model.PositionY = y
+        return
+
 
 def create_dialog_box(properties: dict={}):
     return DialogBox(properties)
 
 
-def layout_manager(doc):
-    lm = LOLayoutManager(doc.CurrentController.Frame)
-    return lm
+def install_locales(path: str, domain: str='base', dir_locales='locales'):
+    get_lang()
+    path_locales = Path(path) / dir_locales
+    try:
+        lang = gettext.translation(domain, path_locales, languages=[LANG])
+        lang.install()
+        _ = lang.gettext
+    except Exception as e:
+        from gettext import gettext as _
+        log.error(e)
+    return _
+
+
+#  def layout_manager(doc):
+    #  lm = LOLayoutManager(doc.CurrentController.Frame)
+    #  return lm
