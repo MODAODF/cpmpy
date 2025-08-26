@@ -429,7 +429,8 @@ def install_locales(path: str, domain: str='base', dir_locales='locales'):
     get_lang()
     path_locales = Path(path) / dir_locales
     try:
-        lang = gettext.translation(domain, path_locales, languages=[LANG])
+        #lang = gettext.translation(domain, path_locales, languages=[LANGUAGE])
+        lang = gettext.translation(domain, path_locales)
         lang.install()
         _ = lang.gettext
     except Exception as e:
