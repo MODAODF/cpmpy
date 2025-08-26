@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <oor:component-data xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:oor="http://openoffice.org/2001/registry" oor:name="Addons" oor:package="org.openoffice.Office">
   <node oor:name="AddonUI">
-    <node oor:name="OfficeMenuBar">
+<!--    <node oor:name="OfficeMenuBar">
       <node oor:name="org.cpmpy.zaz.menu" oor:op="replace">
         <prop oor:name="Title" oor:type="xs:string">
           <value xml:lang="en">CPM</value>
@@ -702,7 +702,7 @@
           </node>
         </node>
       </node>
-    </node>
+    </node> -->
     <node oor:name="OfficeToolBar">
       <node oor:name="org.cpmpy.zaz.toolbar" oor:op="replace">
         <prop oor:name="Title" oor:type="xs:string" oor:localized="true">
