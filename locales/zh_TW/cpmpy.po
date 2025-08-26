@@ -5,37 +5,72 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: cpmpy\n"
-"POT-Creation-Date: 2025-08-20 10:14+0800\n"
-"PO-Revision-Date: 2025-08-20 10:15+0800\n"
+"POT-Creation-Date: 2025-08-26 15:53+0800\n"
+"PO-Revision-Date: 2025-08-26 14:47+0800\n"
 "Last-Translator: Dev Lo <lodev@ossii.com.tw>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
-"Language: \n"
+"Language: Traditional Chinese\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: pygettext.py 1.5\n"
 
-#: cpmpy.py:190
-msgid "Add New Symbol"
-msgstr "新增符號"
+#: cpmpy.py:157
+msgid "The new symbol is required"
+msgstr "需要輸入符號"
 
-#: cpmpy.py:200
+#: cpmpy.py:162
+msgid "The maximum length is two"
+msgstr "符號最大長度為2"
+
+#: cpmpy.py:167
+msgid "The name of symbol is required"
+msgstr "需要輸入符號名稱"
+
+#: cpmpy.py:208
+msgid "Select the symbol to be deleted"
+msgstr "請選擇要刪除的符號"
+
+#: cpmpy.py:212
+msgid "Are you sure you want to delete the selected symbol?"
+msgstr "您確定要刪除選取的符號嗎？"
+
+#: cpmpy.py:241
+msgid "Custom Symbols"
+msgstr "自訂符號"
+
+#: cpmpy.py:252
 msgid "New symbol: "
 msgstr "請輸入符號："
 
-#: cpmpy.py:213
-msgid "Symbol name: "
-msgstr "符號名稱："
+#: cpmpy.py:274
+msgid "Name: "
+msgstr "名稱："
 
-#: cpmpy.py:226
-msgid "Current Symbols: (Double click on an item to remove it)"
-msgstr ""
-"現有的符號：（雙擊以移除該項目）"
-
-#: cpmpy.py:259
-msgid "Add"
-msgstr "新增"
-
-#: cpmpy.py:282
+#: cpmpy.py:319
 msgid "Save"
 msgstr "儲存"
+
+#: cpmpy.py:343
+msgid "Double-click a symbol to insert into the document."
+msgstr "在符號上雙擊可插入文件。"
+
+#: cpmpy.py:355
+msgid "Click a symbol then click Delete to delete a symbol."
+msgstr "單擊符號並按下刪除鈕可刪除該符號。"
+
+#: cpmpy.py:367
+msgid "Remember to save after adding or deleting symbols."
+msgstr "新增或刪除符號後請記得儲存。"
+
+#~ msgid "Add New Symbol"
+#~ msgstr "新增符號"
+
+#~ msgid "Symbol name: "
+#~ msgstr "符號名稱："
+
+#~ msgid "Current Symbols: (Double click on an item to remove it)"
+#~ msgstr "現有的符號：（雙擊以移除該項目）"
+
+#~ msgid "Add"
+#~ msgstr "新增"

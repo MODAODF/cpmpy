@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-08-20 10:14+0800\n"
+"POT-Creation-Date: 2025-08-26 15:53+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,27 +15,51 @@ msgstr ""
 "Generated-By: pygettext.py 1.5\n"
 
 
-#: cpmpy.py:190
-msgid "Add New Symbol"
+#: cpmpy.py:157
+msgid "The new symbol is required"
 msgstr ""
 
-#: cpmpy.py:200
+#: cpmpy.py:162
+msgid "The maximum length is two"
+msgstr ""
+
+#: cpmpy.py:167
+msgid "The name of symbol is required"
+msgstr ""
+
+#: cpmpy.py:208
+msgid "Select the symbol to be deleted"
+msgstr ""
+
+#: cpmpy.py:212
+msgid "Are you sure you want to delete the selected symbol?"
+msgstr ""
+
+#: cpmpy.py:241
+msgid "Custom Symbols"
+msgstr ""
+
+#: cpmpy.py:252
 msgid "New symbol: "
 msgstr ""
 
-#: cpmpy.py:213
-msgid "Symbol name: "
+#: cpmpy.py:274
+msgid "Name: "
 msgstr ""
 
-#: cpmpy.py:226
-msgid "Current Symbols: (Double click on an item to remove it)"
-msgstr ""
-
-#: cpmpy.py:259
-msgid "Add"
-msgstr ""
-
-#: cpmpy.py:282
+#: cpmpy.py:319
 msgid "Save"
+msgstr ""
+
+#: cpmpy.py:343
+msgid "Double-click a symbol to insert into the document."
+msgstr ""
+
+#: cpmpy.py:355
+msgid "Click a symbol then click Delete to delete a symbol."
+msgstr ""
+
+#: cpmpy.py:367
+msgid "Remember to save after adding or deleting symbols."
 msgstr ""
 
