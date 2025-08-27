@@ -98,7 +98,7 @@ class EventsLabel():
             app.execute_dispatch(doc, 'InsertSymbol', opt)
         except Exception as e:
             app.log.error(e)
-        self.d.close()
+        #self.d.close()
         return
 
 
@@ -251,7 +251,7 @@ class CpmPY(unohelper.Base, XJobExecutor):
             'Name': 'lbl_new_symbol',
             'Label': _('New symbol: '),
             'VerticalAlign': 1,
-            'Align': 2,
+            'Align': 0,
             'Width': 40,
             'Height': 15,
             'X': 5,
@@ -273,7 +273,7 @@ class CpmPY(unohelper.Base, XJobExecutor):
             'Name': 'lbl_new_name',
             'Label': _('Name: '),
             'VerticalAlign': 1,
-            'Align': 2,
+            'Align': 0,
             'Width': 25,
             'Height': 15,
             'Border': 1,
