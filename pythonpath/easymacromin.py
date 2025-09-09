@@ -234,6 +234,10 @@ def get_path_extension(id_ext: str):
     return to_system(pip.getPackageLocation(id_ext))
 
 
+def path_exists(path):
+    return Path(path).exists()
+
+
 def settings_save(prefix, data):
     FILE_NAME_SETTING = f'zaz-{prefix}.json'
     path = Path(get_path()) / FILE_NAME_SETTING
@@ -367,17 +371,18 @@ class DialogBox():
 
     def _set_image_url(self, image: str):
         if Path(image).exists():
-            path_image = Path(image).to_url()
+            path_image = Path(image).as_uri()
         else:
             path_image = f'{self.path_images}/{image}'
-        return path_image
+        return get_graphic(path_image)
 
     def _special_properties(self, tipo, properties):
         if tipo == 'button':
-            if 'ImageURL' in properties:
-                properties['ImageURL'] = self._set_image_url(properties['ImageURL'])
-                properties['ImageAlign'] = properties.get('ImageAlign', 0)
+            properties['ImagePosition'] = properties.get('ImagePosition', 1)
             properties['FocusOnClick'] = properties.get('FocusOnClick', False)
+            if 'ImageURL' in properties:
+                #  properties['ImageURL'] = self._set_image_url(properties['ImageURL'])
+                properties['Graphic'] = self._set_image_url(properties['ImageURL'])
             return properties
 
         return properties
@@ -429,7 +434,6 @@ def install_locales(path: str, domain: str='base', dir_locales='locales'):
     get_lang()
     path_locales = Path(path) / dir_locales
     try:
-        #lang = gettext.translation(domain, path_locales, languages=[LANGUAGE])
         lang = gettext.translation(domain, path_locales)
         lang.install()
         _ = lang.gettext
@@ -438,6 +442,12 @@ def install_locales(path: str, domain: str='base', dir_locales='locales'):
         log.error(e)
     return _
 
+
+def get_graphic(path_image):
+    args = dict_to_property({'URL': Path(path_image).as_uri()})
+    gp = create_instance('com.sun.star.graphic.GraphicProvider')
+    graphic = gp.queryGraphic(args)
+    return graphic
 
 #  def layout_manager(doc):
     #  lm = LOLayoutManager(doc.CurrentController.Frame)
