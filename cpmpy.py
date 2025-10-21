@@ -293,7 +293,7 @@ class CpmPY(unohelper.Base, XJobExecutor):
             'Name': 'cmd_add',
             'Width': 15,
             'Height': 15,
-            'ImageURL': 'add-symbol.png',
+            'ImageURL': 'add-symbol.svg',
         }
         cmd_add = dialog.add_control(properties)
 
@@ -331,7 +331,7 @@ class CpmPY(unohelper.Base, XJobExecutor):
             'Label': '',
             'Width': 15,
             'Height': 15,
-            'ImageURL': 'delete.png',
+            'ImageURL': 'delete.svg',
             'X': 185,
             'Y': 160,
         }
